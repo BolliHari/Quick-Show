@@ -1,0 +1,35 @@
+import { ArrowRight } from 'lucide-react'
+import React from 'react'
+import { useNavigate } from 'react-router-dom'
+import Blurcircle from './Blurcircle'
+import MovieCard from './MovieCard'
+import { dummyShowsData } from '../assets/assets'
+
+const FeatutedSection = () => {
+
+    const navigate = useNavigate()
+  return (
+    <div className='px-6 md:px-16 lg:px-24 xl:px-44 overflow-hidden'> 
+      <div className="relative flex items-center justify-between pt-20 pb-10">
+        <Blurcircle top='20px' right='-80px' />
+        <p className=' font-medium text-lg text-gray-300'>Now Showing</p>
+        <button onClick={() => navigate('/movies')} className='flex items-center gap-1 text-sm text-gray-300 cursor-pointer'>
+            View All 
+            <ArrowRight className='group-hover:translate-x-0.5  transition w-4.5 h-4.5' />
+        </button>
+      </div>
+      <div className="flex flex-wrap max-sm:justify-center gap-8 mt-10">
+        {dummyShowsData.slice(0,4).map((show) => {
+            return(
+            <MovieCard key={show._id} movie={show} />
+            )
+        })}
+      </div>
+      <div className="flex justify-center mt-10">
+        <button onClick={() => {navigate('/movies'); scrollTo(0,0)}} className='px-10 py-3 bg-primary hover:bg-primary-dull rounded-md text-sm cursor-pointer transition'>Show More </button>
+      </div>
+    </div>
+  )
+}
+
+export default FeatutedSection

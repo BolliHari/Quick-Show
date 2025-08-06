@@ -1,0 +1,95 @@
+import { ChartBarIncreasingIcon, CircleDollarSignIcon, PlayCircleIcon, StarIcon, UserIcon } from 'lucide-react';
+import React, { useEffect, useState } from 'react'
+import { dummyDashboardData } from '../../assets/assets';
+import Title from '../../components/admin/Title';
+import Blurcircle from '../../components/Blurcircle';
+import timeFormat from '../../lib/timeFormat';
+import dateFormat from '../../lib/dateFormat';
+
+const Dashboard = () => {
+
+  const currency = import.meta.env.VITE_CURRENCY || '$';
+
+  const [loading, setLoading] = useState(true);
+
+  const [dashboardData, setDashboardData] = useState({
+    totalBookings: 0,
+    totalRevenue: 0,
+    activeShows: [],
+    totalUsers: 0
+  })
+
+  const dashboardCards = [
+    {
+      title: "Total Bookings",
+      value: dashboardData.totalBookings || "0",
+      icon: ChartBarIncreasingIcon
+    },
+    {
+      title: "Total Revenue",
+      value: currency + dashboardData.totalRevenue || "0",
+      icon: CircleDollarSignIcon
+    },
+    {
+      title: "Active Shows",
+      value: dashboardData.activeShows.length || "0",
+      icon: PlayCircleIcon
+    },
+    {
+      title: "Total Users",
+      value: dashboardData.totalUsers || "0",
+      icon: UserIcon
+    }
+  ]
+
+
+  const fetchDashboardData = async () => {
+    setDashboardData(dummyDashboardData)
+    setLoading(false);
+  }
+
+
+  useEffect(() => {
+    fetchDashboardData();
+  },[])
+
+  return (
+    <>
+      <Title text1="Admin" text2="Dashboard" />
+      <div className="relative flex flex-wrap gap-4 mt-6">
+        <Blurcircle top='-100px' left='0px' />
+        <div className="flex flex-wrap gap-4 w-full">
+          {dashboardCards.map((card,index) => (
+            <div key={index} className="flex items-center justify-between px-4 py-3 max-w-50 w-full border border-primary/20 bg-primary/10">
+              <div className="">
+                <h1 className='text-sm mb-1'>{card.title}</h1>
+                <p className='text-xl font-medium'>{card.value}</p>              
+              </div>
+              <card.icon className='h-6 w-6' />
+            </div>
+          ))}
+        </div>
+      </div>
+      <p className='text-lg font-medium mt-10'>Active Shows</p>
+      <div className="relative flex flex-wrap max-w-5xl gap-4 mt-6">
+          <Blurcircle top='100px' left='-10%'/>
+          {dashboardData.activeShows.map((show) => (
+            <div key={show._id} className="w-55 rounded-lg overflow-hidden h-full bg-primary/10 border border-primary/20 pb-3 hover:-translate-y-1 transition duration-300">
+              <img src={show.movie.poster_path} alt="" className='h-60 w-full object-cover'/>
+              <p className='font-medium p-2 truncate'>{show.movie.title}</p>
+              <div className="flex items-center justify-between px-2">
+                  <p className='text-lg font-medium'>{currency} {show.showPrice}</p>
+                  <p className='flex items-center gap-1 text-sm text-gray-400 mt-1 pr-1'>
+                    <StarIcon className='w-3 h-3 text-primary fill-primary' />
+                    {show.movie.vote_average.toFixed(1)}
+                  </p>
+              </div>
+              <p className='text-sm px-2 mt-2 text-gray-500'>{dateFormat(show.showDateTime)}</p>
+            </div>
+          ))}
+      </div>
+    </>
+  )
+}
+
+export default Dashboard
